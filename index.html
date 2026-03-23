@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מודלים בשעת חירום – שפ״ח קריית ים</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+@page { size:A4; margin:0; }
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'Heebo',sans-serif; background:#dce4e8; color:#1f2d3a; direction:rtl; }
+
+.page {
+  width:210mm; height:297mm; background:#fff;
+  margin:0 auto 40px; overflow:hidden;
+  display:flex; flex-direction:column;
+  box-shadow:0 2px 4px rgba(0,0,0,.07),0 8px 24px rgba(0,0,0,.13),0 20px 50px rgba(0,0,0,.10);
+}
+
+/* Header */
+.header {
+  background:linear-gradient(160deg,#1B3461 0%,#1D4A8A 30%,#2B5BA8 65%,#3A72C0 100%);
+  color:#fff; padding:14px 26px; font-size:20px; font-weight:800;
+  flex-shrink:0; display:flex; align-items:center; gap:10px;
+  border-bottom:4px solid #F0B429;
+}
+.header .phase {
+  font-size:11px; font-weight:600; background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.4); color:#fff;
+  padding:3px 10px; border-radius:20px; white-space:nowrap;
+  margin-right:auto;
+}
+
+/* Body */
+.body { flex:1; padding:18px 26px 14px; overflow:hidden; display:flex; flex-direction:column; gap:11px; }
+
+/* Cards */
+.card { background:#f2f8fb; border-right:5px solid #2B5BA8; padding:12px 15px; border-radius:8px; font-size:15px; line-height:1.75; text-align:justify; text-align-last:right; }
+.card strong { color:#1B3461; }
+.card-gold  { border-right-color:#F0B429; background:#fffbf0; text-align:justify; text-align-last:right; }
+.card-green { border-right-color:#2D9B6F; background:#f0faf5; }
+.card-red   { border-right-color:#c0392b; background:#fdf5f5; }
+.card-purple{ border-right-color:#7B4FA6; background:#f8f3fd; }
+
+/* Grid */
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+.grid4 { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:10px; }
+
+/* Section title */
+.sec  { font-size:16px; font-weight:800; color:#1B3461; border-bottom:2px solid #d0e4f0; padding-bottom:5px; }
+.sec-sm { font-size:14px; font-weight:700; color:#2B5BA8; }
+
+/* Text */
+.txt { font-size:15px; line-height:1.85; text-align:justify; text-align-last:right; color:#1f2d3a; }
+
+/* Bubble */
+.bubble { background:#EBF2FA; border-right:5px solid #2B5BA8; border-radius:10px; padding:12px 15px; font-size:15px; line-height:1.8; }
+
+/* Important */
+.important { background:#FFF8E1; border:1.5px solid #F0C040; border-radius:10px; padding:12px 15px; font-size:14px; line-height:1.8; color:#4a3000; }
+.important .imp-t { font-size:14px; font-weight:800; color:#8a5a00; margin-bottom:5px; }
+
+/* Steps */
+.step-row { display:flex; align-items:flex-start; gap:12px; padding:9px 0; border-bottom:1px dashed #d0e4f0; font-size:15px; }
+.step-row:last-child { border-bottom:none; }
+.step-num { width:30px; height:30px; border-radius:50%; background:#2B5BA8; color:#fff; font-size:14px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.step-letter { width:30px; height:30px; border-radius:50%; background:#F0B429; color:#1B3461; font-size:14px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+
+/* Tag */
+.tag { display:inline-flex; align-items:center; gap:5px; background:#EBF2FA; border:1px solid #c0d8ee; border-radius:20px; padding:3px 11px; font-size:12px; font-weight:700; color:#1B3461; }
+.tag-gold { background:#fffbf0; border-color:#F0B429; color:#7a5a00; }
+
+/* Box highlight */
+.highlight-box {
+  background:linear-gradient(135deg,#1B3461,#2B5BA8);
+  border-radius:14px; padding:18px 20px; color:#fff; text-align:center;
+  font-size:17px; font-weight:800; line-height:1.5;
+}
+
+/* Letter box */
+.letter-box {
+  width:48px; height:48px; border-radius:50%;
+  background:linear-gradient(135deg,#2B5BA8,#1B3461);
+  color:#fff; font-size:20px; font-weight:900;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+
+/* TOC item */
+.toc-item { display:flex; align-items:center; gap:12px; padding:9px 14px; border-bottom:1px solid #edf4f8; font-size:15px; font-weight:600; }
+.toc-item:last-child { border-bottom:none; }
+.toc-link { color:inherit; text-decoration:none; display:block; }
+.toc-link:hover { text-decoration:underline; }
+
+/* Phase badge */
+.phase-section { font-size:12px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:#3a5060; margin-bottom:6px; padding-bottom:4px; border-bottom:1px solid #e0edf5; }
+
+/* Footer */
+.pf { background:#f0f5fb; border-top:2px solid #d0e4f0; padding:8px 26px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-shrink:0; }
+.pf-org { font-size:11px; font-weight:700; color:#1B3461; white-space:nowrap; }
+.pf-note { flex:1; font-size:11px; font-weight:700; color:#1B3461; text-align:center; line-height:1.45; }
+.pf-page { font-size:12px; font-weight:700; color:#1B3461; white-space:nowrap; flex-shrink:0; }
+.pf-note-light { font-size:11.5px; font-weight:700; color:#fff; text-align:center; line-height:1.55; }
+.pf-contacts { display:flex; align-items:center; gap:10px; }
+.pf-item { display:flex; align-items:center; gap:5px; font-size:10.5px; color:#1B3461; white-space:nowrap; font-weight:600; }
+.ci { width:22px; height:22px; border-radius:50%; background:linear-gradient(135deg,#2B5BA8,#1B3461); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.ci svg { width:11px; height:11px; stroke:#fff; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+
+    .sense-row { display:flex; align-items:center; gap:14px; padding:10px 14px; border-bottom:1px dashed #d0e4f0; font-size:15px; }
+    .sense-row:last-child { border-bottom:none; }
+    .sense-num { width:34px; height:34px; border-radius:50%; background:#2B5BA8; color:#fff; font-size:17px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .steps { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .step { background:#EBF2FA; border-radius:10px; padding:13px; }
+    .step .sn { font-size:11px; font-weight:800; color:#2B5BA8; letter-spacing:.5px; text-transform:uppercase; margin-bottom:5px; }
+    .step p { font-size:15px; line-height:1.7; text-align:justify; text-align-last:right; }
+    .phone-card { background:#f2f8fb; border:1.5px solid #d0e4f0; border-radius:12px; padding:16px; text-align:center; }
+    .phone-card .pl { font-size:14px; color:#2d3e4a; margin-bottom:4px; }
+    .phone-card .pn { font-size:22px; font-weight:800; color:#1B3461; direction:ltr; }
+    .phone-em { background:#1B3461; border:none; }
+    .phone-em .pl { color:#fff; }
+    .phone-em .pn { color:#fff; font-size:30px; }
+
+    /* Emergency contacts page */
+    .em-wrap { display:flex; flex-direction:column; gap:12px; }
+    .em-hero {
+      background:linear-gradient(135deg,#f5f9ff 0%,#eef5ff 58%,#fff9ef 100%);
+      border:1px solid #d9e8f5; border-radius:18px; padding:14px 18px;
+      display:flex; align-items:center; justify-content:space-between; gap:18px;
+      box-shadow:0 10px 24px rgba(27,52,97,.08);
+    }
+    .em-hero-title { font-size:26px; font-weight:900; color:#1B3461; line-height:1.1; }
+    .em-hero-sub { font-size:14px; color:#3b5269; margin-top:6px; }
+    .em-badge {
+      width:72px; height:72px; border-radius:20px;
+      background:linear-gradient(135deg,#1B3461,#2B5BA8);
+      color:#fff; font-size:34px; display:flex; align-items:center; justify-content:center;
+      box-shadow:0 12px 24px rgba(43,91,168,.22); flex-shrink:0;
+    }
+    .em-section {
+      background:#fff; border:1px solid #d9e8f5; border-radius:16px; padding:12px 14px;
+      box-shadow:0 8px 20px rgba(34,64,108,.06);
+    }
+    .em-section-title {
+      font-size:16px; font-weight:900; color:#1B3461; margin-bottom:10px;
+      display:flex; align-items:center; gap:8px;
+    }
+    .em-emergency-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+    .em-pill {
+      background:linear-gradient(180deg,#f8fbff 0%,#eef5ff 100%);
+      border:1px solid #dbe9f6; border-radius:14px; padding:10px 8px;
+      text-align:center; min-height:82px; display:flex; flex-direction:column; justify-content:center;
+    }
+    .em-pill .num { font-size:25px; font-weight:900; color:#1B3461; direction:ltr; line-height:1; }
+    .em-pill .lbl { font-size:13px; font-weight:700; color:#31475b; margin-top:5px; line-height:1.25; }
+    .em-pill.hot { background:linear-gradient(135deg,#1B3461,#29589d); border:none; box-shadow:0 10px 20px rgba(43,91,168,.18); }
+    .em-pill.hot .num, .em-pill.hot .lbl { color:#fff; }
+    .em-pill.alert { background:linear-gradient(135deg,#fff5f5,#fdeaea); border-color:#f2caca; }
+    .em-pill.alert .num { color:#b03020; }
+    .em-pill.alert2 { background:linear-gradient(135deg,#fff8ef,#ffeed9); border-color:#f6d4a5; }
+    .em-pill.alert2 .num { color:#b35f00; }
+    .em-pill.wide { grid-column:span 2; background:linear-gradient(135deg,#f8f2ff,#f0e8ff); border-color:#dfd0fa; }
+    .em-pill.wide .num { font-size:20px; color:#7144a6; }
+    .em-cols { display:grid; grid-template-columns:1.2fr .9fr; gap:12px; }
+    .em-list { display:flex; flex-direction:column; gap:8px; }
+    .em-row {
+      display:grid; grid-template-columns:1.35fr auto; gap:12px; align-items:center;
+      padding:9px 10px; border-radius:12px; background:#f8fbff; border:1px solid #e4edf7;
+    }
+    .em-row .name { font-size:14px; font-weight:700; color:#1B3461; line-height:1.35; }
+    .em-row .nums { font-size:16px; font-weight:800; color:#8b36b1; direction:ltr; text-align:left; line-height:1.2; }
+    .em-row.soft-red { background:#fff6f4; border-color:#f3d3cb; }
+    .em-row.soft-red .nums { color:#b13b2e; }
+    .em-row.soft-purple { background:#faf6ff; border-color:#e8daf7; }
+    .em-row.soft-purple .nums { color:#7d42ad; }
+    .em-kupa-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .em-kupa {
+      border-radius:14px; padding:11px 10px; text-align:center;
+      background:linear-gradient(180deg,#f8fbff,#eef5ff); border:1px solid #dbe8f5;
+    }
+    .em-kupa .k-name { font-size:14px; font-weight:800; color:#1B3461; }
+    .em-kupa .k-num { font-size:22px; font-weight:900; color:#6d2fa0; margin-top:4px; direction:ltr; }
+    .em-orgs .em-row .nums { font-size:15px; }
+
+    /* Print button */
+.print-btn { position:fixed; bottom:28px; left:28px; background:linear-gradient(135deg,#1B3461,#2B5BA8); color:#fff; border:none; border-radius:50px; padding:12px 22px; font-size:14px; font-weight:700; font-family:'Heebo',sans-serif; cursor:pointer; display:flex; align-items:center; gap:8px; box-shadow:0 4px 16px rgba(27,52,97,.35); z-index:9999; transition:transform .15s; }
+.print-btn:hover { transform:translateY(-2px); }
+.print-btn svg { width:17px; height:17px; stroke:#fff; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+@media print {
+  body { background:#fff; }
+  .page { margin:0 !important; width:210mm !important; height:297mm !important; overflow:hidden; box-shadow:none; page-break-after:always; break-after:page; display:flex; flex-direction:column; }
+  .page:last-of-type { page-break-after:avoid; break-after:avoid; }
+  .body { overflow:hidden; }
+  .print-btn { display:none !important; }
+  * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+}
+
+
+/* ══ MOBILE RESPONSIVE ══ */
+@media screen and (max-width: 768px) {
+  body { background:#fff; }
+
+  .page {
+    width:100% !important;
+    height:auto !important;
+    min-height:unset !important;
+    margin:0 0 16px 0 !important;
+    box-shadow:0 2px 8px rgba(0,0,0,.10);
+    overflow:visible;
+  }
+
+  .body {
+    padding:14px 16px 12px;
+    overflow:visible;
+  }
+
+  .header {
+    padding:12px 16px;
+    font-size:16px;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+
+  .header .phase {
+    font-size:10px;
+    padding:2px 8px;
+  }
+
+  .grid2 { grid-template-columns:1fr !important; }
+  .grid3 { grid-template-columns:1fr !important; }
+  .grid4 { grid-template-columns:1fr 1fr !important; }
+
+  .steps { grid-template-columns:1fr !important; }
+  .step { grid-column:auto !important; }
+  .em-cols { grid-template-columns:1fr !important; }
+  .em-emergency-grid { grid-template-columns:1fr 1fr !important; }
+  .em-pill.wide { grid-column:span 2 !important; }
+  .em-hero { align-items:flex-start; }
+  .em-hero-title { font-size:22px; }
+  .em-badge { width:56px; height:56px; font-size:28px; }
+
+  .card { font-size:14px; }
+  .txt  { font-size:14px; }
+
+  .pf {
+    padding:8px 14px;
+    gap:8px;
+  }
+  .pf-note, .pf-note-light {
+    font-size:10px;
+    text-align:right;
+  }
+  .pf-page {
+    font-size:11px;
+  }
+  .pf-contacts { flex-wrap:wrap; gap:6px; }
+
+  /* Cover page adjustments */
+  .page:first-of-type > div:nth-child(3) {
+    padding:12px 16px;
+  }
+  .page:first-of-type > div:nth-child(3) > div {
+    padding:24px 20px;
+  }
+  .page:first-of-type > div:nth-child(3) > div > div:first-child {
+    font-size:32px !important;
+  }
+
+  /* TOC adjustments */
+  .toc-item { font-size:13px; padding:7px 12px; }
+
+  /* Print button hidden on mobile */
+  .print-btn { display:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ כריכה ══ -->
+<div class="page">
+  <div style="height:6px;background:linear-gradient(90deg,#1B3461,#2B5BA8 40%,#F0B429 60%,#2B5BA8 80%,#1B3461);flex-shrink:0"></div>
+  <div style="padding:42px 26px 0;text-align:center;flex-shrink:0"></div>
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:16px 36px">
+    <div style="background:linear-gradient(160deg,#1B3461,#2B5BA8);border-radius:18px;padding:32px 36px;text-align:center;width:100%">
+      <div style="font-size:14px;font-weight:600;color:#fff;margin-bottom:10px">מדריך מקצועי</div>
+      <div style="font-size:44px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:14px">מודלים<br>בשעת חירום</div>
+      <div style="width:60px;height:3px;background:linear-gradient(90deg,rgba(255,255,255,.3),#F0B429,rgba(255,255,255,.3));margin:0 auto 16px;border-radius:2px"></div>
+      <div style="font-size:16px;color:#fff;font-weight:500">מודלים להתערבות מיידית בשעת חירום</div>
+    </div>
+  </div>
+  <div style="background:#1D3557;padding:12px 26px;display:flex;align-items:center;justify-content:center;gap:12px;flex-shrink:0">
+    <div class="pf-note-light">תוכן עריכה ועיצוב: דניאלה רוסו, פסיכולוגית חינוכית מומחית</div>
+  </div>
+</div>
+
+
+<!-- ══ תוכן עניינים ══ -->
+<div class="page">
+  <div class="header">📋 תוכן עניינים</div>
+  <div class="body" style="gap:7px">
+    <div style="border-radius:10px;overflow:hidden;border:1.5px solid #d0e4f0">
+      <div style="background:linear-gradient(90deg,#2B5BA8,#4A90C4);padding:8px 14px">
+        <span style="font-size:15px;font-weight:800;color:#fff">מודלים להתערבות בחירום</span>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <a class="toc-link" href="#tzalach" style="display:flex;justify-content:space-between;align-items:center;padding:7px 14px;border-bottom:1px solid #edf4f8;font-size:13px;font-weight:600;color:#1f2d3a;text-decoration:none"><span>צל"ח ועקרון הטווחים (לפני, בעת, ואחרי)</span><span style="color:#2B5BA8;font-size:12px;font-weight:700;flex-shrink:0;margin-right:8px">4</span></a>
+        <a class="toc-link" href="#maasha" style="display:flex;justify-content:space-between;align-items:center;padding:7px 14px;border-bottom:1px solid #edf4f8;font-size:13px;font-weight:600;color:#1f2d3a;text-decoration:none"><span>מודל מעש"ה</span><span style="color:#2B5BA8;font-size:12px;font-weight:700;flex-shrink:0;margin-right:8px">5</span></a>
+        <a class="toc-link" href="#aaa" style="display:flex;justify-content:space-between;align-items:center;padding:7px 14px;border-bottom:1px solid #edf4f8;font-size:13px;font-weight:600;color:#1f2d3a;text-decoration:none"><span>מודל א.א.א.</span><span style="color:#2B5BA8;font-size:12px;font-weight:700;flex-shrink:0;margin-right:8px">6</span></a>
+        <a class="toc-link" href="#gesher" style="display:flex;justify-content:space-between;align-items:center;padding:7px 14px;border-bottom:1px solid #edf4f8;font-size:13px;font-weight:600;color:#1f2d3a;text-decoration:none"><span>מודל גשר מאח"ד (מולי להד)</span><span style="color:#2B5BA8;font-size:12px;font-weight:700;flex-shrink:0;margin-right:8px">7</span></a>
+        <a class="toc-link" href="#dibub" style="display:flex;justify-content:space-between;align-items:center;padding:7px 14px;border-bottom:1px solid #edf4f8;font-size:13px;font-weight:600;color:#1f2d3a;text-decoration:none"><span>דיבוב פסיכולוגי</span><span style="color:#2B5BA8;font-size:12px;font-weight:700;flex-shrink:0;margin-right:8px">8</span></a>
+        <a class="toc-link" href="#ntt" style="display:flex;justify-content:space-between;align-items:center;padding:7px 14px;border-bottom:1px solid #edf4f8;font-size:13px;font-weight:600;color:#1f2d3a;text-decoration:none"><span>מודל נת"ת (נרמול, תיקוף, תקווה)</span><span style="color:#2B5BA8;font-size:12px;font-weight:700;flex-shrink:0;margin-right:8px">9</span></a>
+        <a class="toc-link" href="#continuity" style="display:flex;justify-content:space-between;align-items:center;padding:7px 14px;border-bottom:1px solid #edf4f8;font-size:13px;font-weight:600;color:#1f2d3a;text-decoration:none"><span>רציפות בחרו"ם</span><span style="color:#2B5BA8;font-size:12px;font-weight:700;flex-shrink:0;margin-right:8px">10</span></a>
+        <a class="toc-link" href="#kamatz" style="display:flex;justify-content:space-between;align-items:center;padding:7px 14px;border-bottom:1px solid #edf4f8;font-size:13px;font-weight:600;color:#1f2d3a;text-decoration:none"><span>עקרון הקמ"צ</span><span style="color:#2B5BA8;font-size:12px;font-weight:700;flex-shrink:0;margin-right:8px">11</span></a>
+        <a class="toc-link" href="#mah-nishma" style="display:flex;justify-content:space-between;align-items:center;padding:7px 14px;border-bottom:1px solid #edf4f8;font-size:13px;font-weight:600;color:#1f2d3a;text-decoration:none"><span>סבב "מה נשמע"</span><span style="color:#2B5BA8;font-size:12px;font-weight:700;flex-shrink:0;margin-right:8px">12</span></a>
+        <a class="toc-link" href="#mmsh" style="display:flex;justify-content:space-between;align-items:center;padding:7px 14px;border-bottom:1px solid #edf4f8;font-size:13px;font-weight:600;color:#1f2d3a;text-decoration:none"><span>מודל ממ"ש</span><span style="color:#2B5BA8;font-size:12px;font-weight:700;flex-shrink:0;margin-right:8px">13</span></a>
+                      </div>
+    </div>
+    <div style="border-radius:10px;overflow:hidden;border:1.5px solid #d0e4f0">
+      <div style="background:linear-gradient(90deg,#2B5BA8,#4A90C4);padding:8px 14px">
+        <span style="font-size:15px;font-weight:800;color:#fff">כלים מעשיים לעבודה עם ילדים בחירום</span>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <a class="toc-link" href="#p-breath-tools" style="display:flex;justify-content:space-between;align-items:center;padding:7px 14px;border-bottom:1px solid #edf4f8;font-size:13px;font-weight:600;color:#1f2d3a;text-decoration:none"><span>תרגילי נשימות</span><span style="color:#2B5BA8;font-size:12px;font-weight:700;flex-shrink:0;margin-right:8px">17</span></a>
+        <a class="toc-link" href="#p-kids-tools1" style="display:flex;justify-content:space-between;align-items:center;padding:7px 14px;border-bottom:1px solid #edf4f8;font-size:13px;font-weight:600;color:#1f2d3a;text-decoration:none"><span>כלים גופניים לקרקוע וויסות</span><span style="color:#2B5BA8;font-size:12px;font-weight:700;flex-shrink:0;margin-right:8px">18</span></a>
+        <a class="toc-link" href="#p-kids-tools2" style="display:flex;justify-content:space-between;align-items:center;padding:7px 14px;border-bottom:1px solid #edf4f8;font-size:13px;font-weight:600;color:#1f2d3a;text-decoration:none"><span>טכניקת הירגעות 5-4-3-2-1</span><span style="color:#2B5BA8;font-size:12px;font-weight:700;flex-shrink:0;margin-right:8px">19</span></a>
+        <a class="toc-link" href="#p-jacobson-tools" style="display:flex;justify-content:space-between;align-items:center;padding:7px 14px;border-bottom:1px solid #edf4f8;font-size:13px;font-weight:600;color:#1f2d3a;text-decoration:none"><span>הרפיית שרירים הדרגתית (PMR) – ג׳ייקובסון</span><span style="color:#2B5BA8;font-size:12px;font-weight:700;flex-shrink:0;margin-right:8px">20</span></a>
+        <a class="toc-link" href="#p-5steps-tools" style="display:flex;justify-content:space-between;align-items:center;padding:7px 14px;border-bottom:1px solid #edf4f8;font-size:13px;font-weight:600;color:#1f2d3a;text-decoration:none"><span>5 שלבים לניהול הרגשות בזמן חירום</span><span style="color:#2B5BA8;font-size:12px;font-weight:700;flex-shrink:0;margin-right:8px">21</span></a>
+        <a class="toc-link" href="#p-anxiety-tools" style="display:flex;justify-content:space-between;align-items:center;padding:7px 14px;border-bottom:1px solid #edf4f8;font-size:13px;font-weight:600;color:#1f2d3a;text-decoration:none"><span>דימיון מודרך ומנטליזציה</span><span style="color:#2B5BA8;font-size:12px;font-weight:700;flex-shrink:0;margin-right:8px">22</span></a>
+        <a class="toc-link" href="#p-signs-tools" style="display:flex;justify-content:space-between;align-items:center;padding:7px 14px;border-bottom:1px solid #edf4f8;font-size:13px;font-weight:600;color:#1f2d3a;text-decoration:none"><span>סימנים אופייניים לתגובת לחץ</span><span style="color:#2B5BA8;font-size:12px;font-weight:700;flex-shrink:0;margin-right:8px">23</span></a>
+              </div>
+    </div>
+    <div style="border-radius:10px;overflow:hidden;border:1.5px solid #d0e4f0">
+      <a class="toc-link" href="#p-phones-tools" style="display:block;text-decoration:none">
+        <div style="background:linear-gradient(90deg,#2B5BA8,#4A90C4);padding:8px 14px;display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:15px;font-weight:800;color:#fff">☎️ טלפונים לשעת חירום</span>
+          <span style="color:rgba(255,255,255,.85);font-size:12px;font-weight:700">22</span>
+        </div>
+      </a>
+    </div>
+  </div>
+  <div class="pf"><div class="pf-note">תוכן עריכה ועיצוב: דניאלה רוסו, פסיכולוגית חינוכית מומחית</div><div class="pf-page">2 / 22</div></div>
+</div>
+
+<div class="page">
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#1B3461,#2B5BA8)">
+    <div style="text-align:center;padding:40px">
+      <div style="font-size:60px;margin-bottom:20px"></div>
+      <div style="font-size:38px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:16px">מודלים בשעת חירום</div>
+      <div style="width:60px;height:3px;background:linear-gradient(90deg,rgba(255,255,255,.3),#F0B429,rgba(255,255,255,.3));margin:0 auto 16px;border-radius:2px"></div>
+      <div style="font-size:17px;color:#fff;font-weight:500">מסגרות תיאורטיות ופרוטוקולים לפעולה</div>
+    </div>
+  </div>
+    <div class="pf"><div class="pf-note">תוכן עריכה ועיצוב: דניאלה רוסו, פסיכולוגית חינוכית מומחית</div><div class="pf-page">3 / 22</div></div>
+</div>
+
+
+<!-- ══ צל"ח ועקרון הטווחים ══ -->
+
+
+
+
+<div class="page" id="tzalach">
+  <div class="header"> צל"ח ועקרון הטווחים <span class="phase">התערבות מיידית</span></div>
+  <div class="body">
+    <div class="bubble"><strong>צל"ח – צוות לשעת חירום.</strong> בנוי על המנהלים של האירוע. ההתערבות בחירום הינה מיידית וממוקדת ב"כאן ועכשיו" כדי להציל חיים, לאבחן כוחות וחולשות, לתת ידע וביטחון, לתת דרכי טיפול ולהחזיר את המערכת לתפקוד ושליטה.</div>
+    <div class="sec">עקרון הטווחים: לפני, בעת ואחרי</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+      <div style="background:linear-gradient(160deg,#1B3461,#2B5BA8);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px">
+        <div style="font-size:14px;font-weight:800;color:#F0B429">לפני האירוע</div>
+        <div style="font-size:13px;line-height:1.75;color:#fff">
+          ◆ בניית צוות החירום (צל"ח) וחלוקת תפקידים<br>
+          ◆ ארגון תיק צל"ח, גיבוש נהלים ועדכונם<br>
+          ◆ הכשרת הצוות – הכשרה תיאורטית, אימון ותרגול שיטתיים<br>
+          ◆ גיבוש שפה משותפת והתוויית דרכי התקשרות<br>
+          ◆ הכרות עם גופים מסייעים ופתיחת ערוצי תקשורת
+        </div>
+      </div>
+      <div style="background:linear-gradient(160deg,#1B3461,#2B5BA8);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px">
+        <div style="font-size:14px;font-weight:800;color:#F0B429">בעת האירוע</div>
+        <div style="font-size:13px;line-height:1.75;color:#fff">
+          ◆ טיפול ופינוי נפגעים<br>
+          ◆ כינוס צל"ח ועדכון תמונת מצב<br>
+          ◆ תכנון התערבויות בהתאם<br>
+          ◆ מיפוי מעגלי פגיעות ומעגלי תמיכה<br>
+          ◆ חלוקת משימות, יישום תדריכים ועקרונות התמודדות<br>
+          ◆ סיוע והתמודדות נפשית-רגשית-חינוכית בהתאם לאירוע
+        </div>
+      </div>
+      <div style="background:linear-gradient(160deg,#1B4030,#1e6b45);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px">
+        <div style="font-size:14px;font-weight:800;color:#F0B429">אחרי האירוע</div>
+        <div style="font-size:13px;line-height:1.75;color:#fff">
+          ◆ ריכוז ותיעוד הפעילות שנעשתה<br>
+          ◆ הפקת לקחים ומסקנות מעבודת הצל"ח<br>
+          ◆ שיכלול ושיפור עבודת הצל"ח והמנהל/ת<br>
+          ◆ תרגול סימולציות עם הצוות החינוכי והמנהלי
+        </div>
+      </div>
+    </div>
+    <div class="sec-sm" style="margin-top:4px">שלבים בהתערבות החירום ביום האירוע</div>
+    <div class="grid2" style="gap:8px">
+      <div class="card" style="font-size:13.5px">
+        <strong>א. התארגנות ראשונית (באחריות המנהל)</strong><br>
+        ◆ כינוס צל"ח והשגת תמונת מצב עדכנית<br>
+        ◆ ריכוז, ארגון ובקרת הפעילות בשטח<br>
+        ◆ קביעת תכנית התערבות לפי מעגלי פגיעות<br>
+        ◆ גיבוש תמונת מצב בישיבת צל"ח
+      </div>
+      <div class="card" style="font-size:13.5px">
+        <strong>ב. התערבות בבית הספר</strong><br>
+        ◆ תדרוך מורים לפני הכניסה לכיתות<br>
+        ◆ שיחה בקבוצה קטנה לתלמידים עם תגובות קשות<br>
+        ◆ שיחות פרטניות עם תלמידים, מורים והורים<br>
+        ◆ ישיבת סיכום + תכנון חזרה הדרגתית לשגרה
+      </div>
+    </div>
+  </div>
+    <div class="pf"><div class="pf-note">תוכן עריכה ועיצוב: דניאלה רוסו, פסיכולוגית חינוכית מומחית</div><div class="pf-page">4 / 22</div></div>
+</div>
+
+<div class="page" id="maasha">
+  <div class="header"> מודל מעש"ה – עזרה ראשונה נפשית במצבי דחק וחירום <span class="phase">התערבות מיידית</span></div>
+  <div class="body">
+    <div class="txt"><p>מודל לאומי פשוט וקצר (פותח ע"י משה פרחי) – איך להגיש עזרה ראשונה נפשית בזמן אירוע חירום. המודל עוזר להחזיר את האדם לתפקוד תוך דקה וחצי עד שתי דקות, ומאפשר לכל אחד להגיש עזרה ראשונה נפשית למי שנמצא סביבו ולהחזירו מיידית למצב תפקודי תקין.</p></div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;align-items:flex-start;gap:12px">
+        <div class="letter-box">מ</div>
+        <div class="card" style="flex:1"><strong>מחויבות</strong><br>האדם המסייע צריך ליצור מחויבות בקרב נפגע החרדה, מחויבות המעניקה תחושת ביטחון. לדוגמה, ניתן לומר לנפגע: "אני אתך ולא הולך לשום מקום".</div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:12px">
+        <div class="letter-box">ע</div>
+        <div class="card" style="flex:1"><strong>עידוד לפעולות יעילות ופשוטות</strong><br>עידוד לפעילות יעילה. במקום להרגיע את הנפגע, לתת לו כוס מים ולהרחיק אותו מהזירה, יש לעודד אותו לפעול כדי לסייע לעצמו ולסביבה. יש לגרום לו לפעול בעצמו, לעזור לאחרים ולהפוך אותו מקורבן למסייע. לדוגמה: "תרכז את האנשים שנמצאים סביבך ותדאג שכולם יתקשרו הביתה".</div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:12px">
+        <div class="letter-box">ש</div>
+        <div class="card" style="flex:1"><strong>שאלות פשוטות המחייבות חשיבה ובחירה</strong><br>ערוץ התקשורת עם הנפגע צריך להיות ערוץ שכלי ולא ערוץ רגשי. לא לעודד את הנפגע להביע רגשותיו במהלך האירוע. יש להימנע מ"זה בסדר שאתה מפחד". כן אפשר: "תספור כמה אנשים נמצאים סביבך עכשיו?", "כמה זמן אתה מחכה?" – שאלות שמחייבות הפעלת מחשבה ולא רגש.</div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:12px">
+        <div class="letter-box">ה</div>
+        <div class="card" style="flex:1"><strong>הבניית האירוע</strong><br>אדם במצוקה סובל מבלבול ומתקשה לזכור מה קרה. תאר את רצף האירועים שהתרחשו כדי ליצור סדר ולהפחית את הבלבול. לדוגמה: "לפני שתי דקות היה פיצוץ, עכשיו יש כאן הרבה כוחות הצלה המגישים עזרה, האירוע הסתיים. עכשיו הכול כבר מאחורינו". <strong>הדגש כי האירוע המאיים הסתיים!</strong></div>
+      </div>
+    </div>
+    <div class="card card-gold"><strong>מעש"ה – במחשבה תחילה:</strong> צור מחויבות ← עודד לפעולה ← שאל שאלות פשוטות ← הבניית האירוע</div>
+  </div>
+  <div class="pf"><div class="pf-note">תוכן עריכה ועיצוב: דניאלה רוסו, פסיכולוגית חינוכית מומחית</div><div class="pf-page">5 / 22</div></div>
+</div>
+
+<div class="page" id="aaa">
+  <div class="header"> מודל א.א.א. <span class="phase">התערבות מיידית</span></div>
+  <div class="body">
+    <div class="txt"><p>מודל א.א.א. הוא פרוטוקול קצר ופרקטי לתגובה ראשונית בחירום. שלושת האותיות מייצגות שלושה שלבים עוקבים בהתערבות: מתן אינפורמציה ← אפשרות לאוורור ← ארגון מחדש.</p></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+      <div style="background:linear-gradient(160deg,#1B3461,#2B5BA8);border-radius:14px;padding:20px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+        <div style="font-size:38px;font-weight:900;color:#F0B429">א</div>
+        <div style="font-size:16px;font-weight:800;color:#fff">אינפורמציה</div>
+        <div style="font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.95);text-align:right">
+          מתן מידע ברור על ההתרחשויות בשלבים השונים.<br><br>
+          ◆ הגדרת סיום האירוע<br>
+          ◆ הפרדת עובדות משמועות<br>
+          ◆ ליצור רצף כרונולוגי: לפני, במהלך, אחרי
+        </div>
+      </div>
+      <div style="background:linear-gradient(160deg,#1B3461,#2B5BA8);border-radius:14px;padding:20px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+        <div style="font-size:38px;font-weight:900;color:#F0B429">א</div>
+        <div style="font-size:16px;font-weight:800;color:#fff">אוורור</div>
+        <div style="font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.95);text-align:right">
+          אפשרות לביטוי מילולי של החוויה.<br><br>
+          ◆ הבנייה קוגניטיבית של הזיכרון<br>
+          ◆ עיבוד האירוע דרך שיתוף<br>
+          ◆ נרמול תגובות ורגשות
+        </div>
+      </div>
+      <div style="background:linear-gradient(160deg,#1B3461,#2B5BA8);border-radius:14px;padding:20px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+        <div style="font-size:38px;font-weight:900;color:#F0B429">א</div>
+        <div style="font-size:16px;font-weight:800;color:#fff">ארגון מחדש</div>
+        <div style="font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.95);text-align:right">
+          שילוב האירוע ברצף החיים.<br><br>
+          ◆ חיבור לכוחות ולמשאבים<br>
+          ◆ חזרה לתפקוד תקין<br>
+          ◆ הכוונה לתמהיל האישי של מה שמעורר שלווה ורגיעה
+        </div>
+      </div>
+    </div>
+    <div class="bubble" style="text-align:center;font-size:15px">
+      "איפה זה פוגש אתכם? כל תחושה לגיטימית. אתם לא לבד. אנחנו לרשותכם."
+    </div>
+    <div class="card">
+      <strong>עיקרון מנחה:</strong> המודל פועל לאורך שלוש שאלות מרכזיות: <strong>מה קרה?</strong> (אינפורמציה) ← <strong>מה אתה מרגיש?</strong> (אוורור) ← <strong>לאן ממשיכים?</strong> (ארגון מחדש). שלושתן יחד יוצרות מסלול מובנה של החלמה ראשונית.
+    </div>
+  </div>
+    <div class="pf"><div class="pf-note">תוכן עריכה ועיצוב: דניאלה רוסו, פסיכולוגית חינוכית מומחית</div><div class="pf-page">6 / 22</div></div>
+</div>
+
+<div class="page" id="gesher">
+  <div class="header"> מודל גשר מאח"ד <span class="phase">התערבות מיידית</span></div>
+  <div class="body">
+    <div class="txt"><p>מודל גשר מאח"ד (מולי להד) הוא מודל רב-ממדי להתמודדות עם מצבי לחץ ואי-ודאות. לכל אחד סגנון התמודדות שונה וייחודי לו בחירום. בכל אחד טמונה המסוגלות. המודל מזהה 7 ממדים דרכם אדם מגיב ויוצר קשר עם העולם. עיקרון ההצטרפות: "דומה בדומה ירפא".</p></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
+      <div class="card" style="font-size:13.5px"> <strong>גוף</strong> – ביטויים גופניים של לחץ (רעד, הזעה, כאב). ההתערבות: החזרת איזון גופני ע"י תנועה והרפיה – הרפיה נשימתית, הרפיית ג׳ייקובסון, הרפיה תנועתית, דמיון מודרך.</div>
+      <div class="card" style="font-size:13.5px"> <strong>שכל / קוגניציה</strong> – התמודדות דרך איסוף מידע, היגיון ורציונל. ההתערבות: מתן מידע, ארגון, הבניה, יצירת תוכנית פעולה ורשימות.</div>
+      <div class="card" style="font-size:13.5px"> <strong>רגש</strong> – ביטוי רגשות, בכי, דיבור על תחושות, בקשת סיוע מהזולת. ההתערבות: דיבוב לרגש, נרמול, ביטוי באמנות (כתיבה, ציור), סיוע בשליטה רגשית.</div>
+      <div class="card" style="font-size:13.5px">‍‍ <strong>משפחה</strong> – המערכת המשפחתית כמערכת ראשונית חיונית. האהבה והתמיכה שם יוצרת בסיס להתמודדות עם מצבי משבר וכישורי התמודדות.</div>
+      <div class="card" style="font-size:13.5px"> <strong>אמונות</strong> – רוחניות, משמעות לחיים. אמונה בכוחות עצמי, חשיבה חיובית. חיבור למסוגלות עצמית, רפלקציה על הצלחות שחוויתי.</div>
+      <div class="card" style="font-size:13.5px"> <strong>חברתי</strong> – השתייכות לקבוצה, קבלת תפקיד חברתי, עבודה בקבוצה. להבין מהי רשת התמיכה שלי ולא להיות לבד.</div>
+      <div class="card" style="font-size:13.5px;grid-column:1/-1"> <strong>דמיון</strong> – שימוש בהסחות דעת: דמיון מודרך, הומור, חלימה בהקיץ, יצירה, מטאפורות, משחקי דמיון (למשל: "אם היה לי שלט שהיה עוזר לי – מה הוא היה עושה?").</div>
+    </div>
+    <div class="important"><div class="imp-t">עקרון ההצטרפות</div>בהתערבות ננסה להבין מה הדפוס הכי יעיל עבור האדם הספציפי – ולחשוף אותו לכמה שיותר ערוצי התמודדות כדי להרחיב את הרפרטואר שלו. הכל נורמלי וטוב – אישי לכל אחד.</div>
+  </div>
+    <div class="pf"><div class="pf-note">תוכן עריכה ועיצוב: דניאלה רוסו, פסיכולוגית חינוכית מומחית</div><div class="pf-page">7 / 22</div></div>
+</div>
+
+<div class="page" id="dibub">
+  <div class="header"> דיבוב פסיכולוגי <span class="phase">התערבות מיידית</span></div>
+  <div class="body">
+    <div class="txt"><p>דיבוב פסיכולוגי (Psychological Debriefing) הוא כלי התערבות קבוצתית (או פרטנית) מובנית, הניתן מייד לאחר אירוע טראומטי ולפני הופעת הסימפטומים של פוסט-טראומה. מטרתו לאפשר עיבוד רגשי ראשוני, נרמול תגובות, מניעת בידוד ואשמה ומניעת פיתוח תחלואה נפשית כרונית עמוקה. דיבוב פסיכולוגי מתאים לכל מי שנחשף לאירוע טראומטי ולא רק למי שמפגין סימפטומים פסיכופתולוגיים או מצוקה כלשהי.</p></div>
+    <div class="grid2">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="sec-sm">מבנה הדיבוב – 5 שלבים</div>
+        <div class="step-row"><div class="step-num">1</div><div style="text-align:justify;text-align-last:right"><strong>פתיחה</strong> – הצגת המנחה, כללים ומטרת המפגש.</div></div>
+        <div class="step-row"><div class="step-num">2</div><div style="text-align:justify;text-align-last:right"><strong>עובדות</strong> – כל משתתף מוזמן לשתף מה ראה/עשה בזמן האירוע. יש להבחין בין עובדות לשמועות.</div></div>
+        <div class="step-row"><div class="step-num">3</div><div style="text-align:justify;text-align-last:right"><strong>עיבוד מחשבות ורגשות</strong> – לעודד לשתף רגשות ומחשבות בנוגע לאירוע ולנרמל את התחושות שעולים.</div></div>
+        <div class="step-row"><div class="step-num">4</div><div style="text-align:justify;text-align-last:right"><strong>התמודדות</strong> – מתן עזרה בדרכי התמודדות אינדיווידואליות. מה עזר לך בעבר? מה יעזור עכשיו?</div></div>
+        <div class="step-row"><div class="step-num">5</div><div style="text-align:justify;text-align-last:right"><strong>סיום</strong> – סיכום האירוע ודרכי ההתמודדות, חיזוק חוזקות, קביעת פגישה נוספת בעוד שבועיים, אפשור החלפת טלפונים בין המשתתפים.</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="sec-sm">מתי לבצע?</div>
+        <div class="card card-green"> 24–72 שעות לאחר האירוע</div>
+        <div class="card card-green"> קבוצות שחוו את האירוע יחד (צוות, כיתה)</div>
+        <div class="card card-green"> כחלק ממערך תמיכה רחב יותר</div>
+        <div class="sec-sm" style="margin-top:4px">מתי לא לבצע?</div>
+        <div class="card card-red"> בזמן האירוע עצמו</div>
+        <div class="card card-red"> כאשר האיום עדיין פעיל</div>
+        <div class="card card-red"> ליחידים שאינם מוכנים לשיתוף קבוצתי</div>
+        <div class="card card-red"> כתחליף לטיפול פסיכולוגי לנפגעים קשים</div>
+        <div class="important" style="margin-top:4px"><div class="imp-t">שים לב</div>המחקר העדכני מראה שהדיבוב אינו מונע PTSD בהכרח, אך הוא חשוב לסגירת הקבוצה, לנרמול ולאיתור הזקוקים לטיפול.</div>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><div class="pf-note">תוכן עריכה ועיצוב: דניאלה רוסו, פסיכולוגית חינוכית מומחית</div><div class="pf-page">8 / 22</div></div>
+</div>
+
+<div class="page" id="ntt">
+  <div class="header"> מודל נת"ת <span class="phase">מיפוי וארגון מענה</span></div>
+  <div class="body">
+    <div class="txt"><p>מודל נת"ת מציע שלושה רכיבים מרכזיים שכל תגובה ראשונית בחירום צריכה לכלול: נרמול, תיקוף ותקווה. הוא מתאים לכל מגיב ראשון – לא רק אנשי מקצוע.</p></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+      <div style="background:linear-gradient(160deg,#1B3461,#2B5BA8);border-radius:14px;padding:20px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+        <div style="font-size:36px"></div>
+        <div style="font-size:16px;font-weight:800;color:#F0B429">נ – נרמול</div>
+        <div style="font-size:13px;line-height:1.7;color:rgba(255,255,255,.95);text-align:right">
+          מתן לגיטימציה לתגובות.<br><br>
+          ◆ "מה שאתה מרגיש זה נורמלי"<br>
+          ◆ "זו תגובה נורמלית למצב לא נורמלי"<br>
+          ◆ הפחתת בושה ואשמה<br>
+          ◆ הרחבת מרחב הניסיון
+        </div>
+      </div>
+      <div style="background:linear-gradient(160deg,#1B3461,#2B5BA8);border-radius:14px;padding:20px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+        <div style="font-size:36px"></div>
+        <div style="font-size:16px;font-weight:800;color:#F0B429">ת – תיקוף</div>
+        <div style="font-size:13px;line-height:1.7;color:rgba(255,255,255,.95);text-align:right">
+          הכרה ברגשות ובחוויה.<br><br>
+          ◆ "אני שומע אותך"<br>
+          ◆ "זה ממש קשה"<br>
+          ◆ הכרה בכאב מבלי למהר לתקן<br>
+          ◆ נוכחות מכילה ולא שיפוטית
+        </div>
+      </div>
+      <div style="background:linear-gradient(160deg,#1B3461,#2B5BA8);border-radius:14px;padding:20px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+        <div style="font-size:36px"></div>
+        <div style="font-size:16px;font-weight:800;color:#F0B429">ת – תקווה</div>
+        <div style="font-size:13px;line-height:1.7;color:rgba(255,255,255,.95);text-align:right">
+          הכנסת אור קדימה.<br><br>
+          ◆ "אתה תתאושש מזה"<br>
+          ◆ "יש לך כוחות"<br>
+          ◆ ציפייה לחזרה לתפקוד<br>
+          ◆ אמונה במסוגלות של האדם
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <strong>הסדר חשוב:</strong> נרמול ← תיקוף ← תקווה. אם מקפצים מיד לתקווה ("הכל יהיה בסדר!") לפני שנרמלו ותיקפו – האדם מרגיש שלא מבינים אותו. הסדר הוא המפתח.
+    </div>
+    <div class="card card-gold"> נת"ת הוא הבסיס לכל שיח תומך – לא רק בחירום. הוא כלי יעיל גם בשיחות יומיומיות עם ילדים ומבוגרים במצוקה.</div>
+  </div>
+    <div class="pf"><div class="pf-note">תוכן עריכה ועיצוב: דניאלה רוסו, פסיכולוגית חינוכית מומחית</div><div class="pf-page">9 / 22</div></div>
+</div>
+
+<div class="page" id="continuity">
+  <div class="header"> רציפות בחרו"ם <span class="phase">מיפוי וארגון מענה</span></div>
+  <div class="body">
+    <div class="txt"><p>מודל "רציפות בחרו"ם" (משה אלון ודורית גרוס) מבוסס על גישת הרצפים (עומר ואלון, 1994): אירוע חירום שובר את רצף הקיום. ההתערבות צריכה לפעול לאורך שלוש רמות – חשיבה, רגש ומעשה – כדי לשקם את הרצפים שנקטעו.</p></div>
+    <div class="sec-sm">4 הרצפים הנקטעים בחירום</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+      <div class="card" style="font-size:14px"><strong>רציפות קוגניטיבית-תודעתית</strong><br>עד כמה הילד מבין מה קרה. ההתערבות: השלמת מידע, יצירת סדר כרונולוגי – לפני, במהלך ואחרי.</div>
+      <div class="card" style="font-size:14px"><strong>רציפות הזהות</strong><br>חיבור מחדש למי אני. ההתערבות: אישור שהתגובה נורמלית ואני עדיין אני. מה מקומי במשפחה? האם מותר לי לשמוח?</div>
+      <div class="card" style="font-size:14px"><strong>רציפות חברתית בין-אישית</strong><br>מניעת בדידות. ההתערבות: לחבר לאחרים, לשמור שהילד עדיין בקשר עם חברים ומבוגרים בחייו.</div>
+      <div class="card" style="font-size:14px"><strong>רציפות תפקודית</strong><br>בחירום לא יודעים מה מצופה. ההתערבות: לארגן תפקיד ולו הקטן ביותר, ולחזור לשגרה בסביבה הרגילה.</div>
+    </div>
+    <div class="sec-sm">3 רמות ההתערבות – חרו"ם</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px">
+      <div style="background:#EBF2FA;border-radius:12px;padding:13px;border-top:4px solid #2B5BA8;display:flex;flex-direction:column;gap:6px">
+        <div style="font-size:14px;font-weight:800;color:#1B3461;text-align:center">ח – חשיבה (Knowing)</div>
+        <div style="font-size:13px;line-height:1.65;color:#1f2d3a">◆ מתן מידע ברור על האירוע<br>◆ הסברת תגובות נורמטיביות<br>◆ מסגרת קוגניטיבית<br>◆ הפחתת בלבול ואי-ודאות</div>
+      </div>
+      <div style="background:#EBF2FA;border-radius:12px;padding:13px;border-top:4px solid #2B5BA8;display:flex;flex-direction:column;gap:6px">
+        <div style="font-size:14px;font-weight:800;color:#1B3461;text-align:center">ר – רגש (Being)</div>
+        <div style="font-size:13px;line-height:1.65;color:#1f2d3a">◆ מרחב לביטוי רגשי<br>◆ אמפתיה ונוכחות<br>◆ נרמול רגשות קשים<br>◆ הכלה בלי לפתור מיד</div>
+      </div>
+      <div style="background:#EBF2FA;border-radius:12px;padding:13px;border-top:4px solid #F0B429;display:flex;flex-direction:column;gap:6px">
+        <div style="font-size:14px;font-weight:800;color:#1B3461;text-align:center">מ – מעשה (Doing)</div>
+        <div style="font-size:13px;line-height:1.65;color:#1f2d3a">◆ עידוד לפעולה ותפקוד<br>◆ חזרה לשגרה בהדרגה<br>◆ מתן משימות ותפקידים<br>◆ בניית תוכנית פעולה</div>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><div class="pf-note">תוכן עריכה ועיצוב: דניאלה רוסו, פסיכולוגית חינוכית מומחית</div><div class="pf-page">10 / 22</div></div>
+</div>
+
+
+<div class="page" id="kamatz">
+  <div class="header"> עקרון הקמ"צ <span class="phase">התערבות מיידית</span></div>
+  <div class="body">
+    <div class="txt"><p>עקרון הקמ"צ (קירבה, מיידיות, ציפייה) הוא מודל התערבות נפשית ראשונית בשעת חירום וטראומה, שמטרתו למנוע התפתחות פוסט-טראומה ולהחזיר לתפקוד. העקרון מבוסס על מתן סיוע בסמוך למקום האירוע, מיד לאחר התרחשותו, תוך גישה חיובית המצפה לחזרה מהירה לתפקוד. המודל (מולי להד, יהודה שחם ורובי רוגל) מוכר גם כ-PIE (Proximity, Immediacy, Expectancy) ומשמש אנשי מקצוע, צוותי חירום ומורים להתמודדות עם תגובות דחק חריפות (ASR).</p></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+      <div style="background:linear-gradient(160deg,#1B3461,#2B5BA8);border-radius:14px;padding:20px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px">
+        <div style="font-size:36px;font-weight:900;color:#F0B429">ק</div>
+        <div style="font-size:16px;font-weight:800;color:#fff">קירבה</div>
+        <div style="font-size:13px;line-height:1.65;color:#fff;text-align:justify;text-align-last:right">ההתערבות צריכה להתבצע קרוב ככל האפשר למקום האירוע הפיזי. לא לנתק את הנפגע מסביבתו הטבעית. מטרה: למנוע ניתוק והעצמת החוויה הטראומטית.</div>
+      </div>
+      <div style="background:linear-gradient(160deg,#1B3461,#2B5BA8);border-radius:14px;padding:20px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px">
+        <div style="font-size:36px;font-weight:900;color:#F0B429">מ</div>
+        <div style="font-size:16px;font-weight:800;color:#fff">מיידיות</div>
+        <div style="font-size:13px;line-height:1.65;color:#fff;text-align:justify;text-align-last:right">מתן הסיוע הנפשי נעשה בסמיכות זמנים מיידית לטראומה. מטרה: למנוע את "דגירת" הטראומה והפיכתה לתגובה פוסט-טראומטית קבועה.</div>
+      </div>
+      <div style="background:linear-gradient(160deg,#1B3461,#2B5BA8);border-radius:14px;padding:20px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px">
+        <div style="font-size:36px;font-weight:900;color:#F0B429">צ</div>
+        <div style="font-size:16px;font-weight:800;color:#fff">ציפייה לחזרה לתפקוד</div>
+        <div style="font-size:13px;line-height:1.65;color:#fff;text-align:justify;text-align-last:right">גישה אופטימית ושידור ביטחון לנפגעים כי הם מסוגלים לחזור לתפקוד. תגובתם היא תגובה נורמלית למצב לא נורמלי. הימנעות מחיזוק תפקיד "נפגע".</div>
+      </div>
+    </div>
+    <div class="card">
+      <strong>כיצד מיישמים בפועל:</strong> לא מסיעים את האדם רחוק, לא מאשפזים אלא אם הכרחי, נותנים מענה קרוב לאירוע, מדברים בטון שמניח שהאדם יתאושש, ומחזירים לתפקוד.
+    </div>
+    <div class="important">
+      <div class="imp-t"> מתי הקמ"צ לא מספיק?</div>
+      כאשר התגובה חמורה ומתמשכת (מעל 4 שבועות), כאשר קיים פגיעה בתפקוד משמעותית, או כאשר יש גורמי סיכון מוקדמים – יש לפנות לטיפול פסיכולוגי ממוקד.
+    </div>
+  </div>
+  <div class="pf"><div class="pf-note">תוכן עריכה ועיצוב: דניאלה רוסו, פסיכולוגית חינוכית מומחית</div><div class="pf-page">11 / 22</div></div>
+</div>
+
+
+
+<div class="page" id="mah-nishma">
+  <div class="header"> סבב "מה נשמע" <span class="phase">התערבות קהילתית</span></div>
+  <div class="body">
+    <div class="txt"><p>סבב "מה נשמע" הוא כלי להתערבות פרואקטיבית בחירום – יוצרים קשר עם תושבים/הורים/תלמידים לפני שהם פונים, כדי לאתר צרכים, לנרמל ולתמוך. הוא מבוסס על הרעיון שאנשים רבים אינם פונים לעזרה מעצמם.</p></div>
+    <div class="grid2">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="sec-sm">מטרות הסבב</div>
+        <div class="card"> יצירת קשר אישי ותקשורת יזומה עם האוכלוסייה</div>
+        <div class="card"> איסוף מידע ומיפוי צרכים מהשטח</div>
+        <div class="card"> זיהוי יחידים ומשפחות הזקוקים להתייחסות פרטנית</div>
+        <div class="card"> נרמול תגובות ומניעת תחושת בדידות</div>
+        <div class="sec-sm" style="margin-top:4px">שאלות מנחות לשיחה</div>
+        <div class="card" style="font-size:14px">
+          ◆ חשוב לי לשמוע מה קורה איתך בעקבות המצב?<br>
+          ◆ איפה את/ה נמצא/ת? איך הסתדרת בימים האחרונים?<br>
+          ◆ האם יש משהו שיכול לעזור לך עכשיו?<br>
+          ◆ האם יש צורך בתמיכה פיזית / רגשית?
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="sec-sm">כיצד מבצעים</div>
+        <div class="step-row"><div class="step-num">1</div><div><strong>הגדרת אוכלוסיית היעד</strong> – מי מקבל שיחה? לפי מעגלי פגיעות ורשימות קיימות</div></div>
+        <div class="step-row"><div class="step-num">2</div><div><strong>הכשרת המתקשרים</strong> – גם מתנדבים (לא רק מקצועיים) יכולים לבצע את הסבב</div></div>
+        <div class="step-row"><div class="step-num">3</div><div><strong>תיעוד השיחות</strong> – לרשום נקודות חשובות, ולסמן מי זקוק לפנייה נוספת</div></div>
+        <div class="step-row"><div class="step-num">4</div><div><strong>הפנייה ממוקדת</strong> – מי שנמצא בסיכון מועבר לאיש מקצוע</div></div>
+        <div class="step-row"><div class="step-num">5</div><div><strong>דיווח לצח"י ולעו"ס</strong> – סיכום ממצאים לאחר כל גל שיחות</div></div>
+        <div class="important" style="margin-top:4px"><div class="imp-t"> יתרון מרכזי</div>הסבב מאפשר לאתר "שקטים" – אנשים שמתמודדים בשתיקה ואינם מסוגלים לבקש עזרה מיוזמתם.</div>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><div class="pf-note">תוכן עריכה ועיצוב: דניאלה רוסו, פסיכולוגית חינוכית מומחית</div><div class="pf-page">12 / 22</div></div>
+</div>
+
+<div class="page" id="mmsh">
+  <div class="header"> מודל ממ"ש <span class="phase">שיקום וחזרה לשגרה</span></div>
+  <div class="body">
+    <div class="txt"><p>מודל ממ"ש (מוכנות, מענה, שיקום והתאוששות) הוא מודל מארגן לעבודת פסיכולוגים חינוכיים ואנשי חינוך בניהול התערבות במשברים, במיוחד בשגרה מתמשכת של הסלמות ביטחוניות. המודל מסייע ביצירת רצף טיפולי המשלב הכנה מוקדמת, תגובה בזמן אמת, ושיקום מערכות ופרטים, תוך שימת דגש על חוסן (היימן, 2020).</p></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+      <div style="background:linear-gradient(160deg,#1B3461,#2B5BA8);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px">
+        <div style="font-size:24px;font-weight:900;color:#F0B429">מ – מוכנות</div>
+        <div style="font-size:13px;line-height:1.7;color:#fff">
+          <strong style="color:#F0B429">לפני האירוע</strong><br>
+          בניית תשתית נפשית, ארגונית וקהילתית לפני התרחשות המשבר:<br><br>
+          ◆ גיבוש תוכנית חירום מוסדית<br>
+          ◆ הכשרת צוותים לתגובה ראשונית<br>
+          ◆ מיפוי אוכלוסיות בסיכון<br>
+          ◆ תרגולים והערכת סיכונים
+        </div>
+      </div>
+      <div style="background:linear-gradient(160deg,#1B3461,#2B5BA8);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px">
+        <div style="font-size:24px;font-weight:900;color:#F0B429">מ – מענה</div>
+        <div style="font-size:13px;line-height:1.7;color:#fff">
+          <strong style="color:#F0B429">בזמן האירוע ומיד אחריו</strong><br>
+          התערבות בזמן אמת:<br><br>
+          ◆ תמיכה ראשונית והרגעה<br>
+          ◆ הפחתת מצוקה<br>
+          ◆ תמיכה בצוות ובמנהלים<br>
+          ◆ תקשורת עם הורים וקהילה
+        </div>
+      </div>
+      <div style="background:linear-gradient(160deg,#1B3461,#2B5BA8);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px">
+        <div style="font-size:24px;font-weight:900;color:#F0B429">ש – שיקום והתאוששות</div>
+        <div style="font-size:13px;line-height:1.7;color:#fff">
+          <strong style="color:#F0B429">לאחר האירוע – לטווח קצר וארוך</strong><br><br>
+          ◆ החזרת תפקוד<br>
+          ◆ עיבוד החוויה<br>
+          ◆ מניעת פוסט-טראומה ארוכת טווח<br>
+          ◆ מעקב אחר נפגעים<br>
+          ◆ חיזוק גורמי חוסן לעתיד<br>
+          ◆ הפקת לקחים ומחקר
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><div class="pf-note">תוכן עריכה ועיצוב: דניאלה רוסו, פסיכולוגית חינוכית מומחית</div><div class="pf-page">13 / 22</div></div>
+</div>
+
+
+
+
+
+<!-- ══ מעבר – כלים מעשיים לעבודה עם ילדים ══ -->
+<div class="page" id="p-kids-section">
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#1B3461,#2B5BA8)">
+    <div style="text-align:center;padding:40px">
+      <div style="font-size:60px;margin-bottom:20px">👧</div>
+      <div style="font-size:38px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:16px">כלים מעשיים לעבודה<br>עם ילדים בחירום</div>
+      <div style="width:60px;height:3px;background:linear-gradient(90deg,rgba(255,255,255,.3),#F0B429,rgba(255,255,255,.3));margin:0 auto 16px;border-radius:2px"></div>
+      <div style="font-size:17px;color:#fff;font-weight:500">טכניקות קרקוע, נשימה, הרפיה<br>ועזרה ראשונה נפשית</div>
+    </div>
+  </div>
+  <div class="pf"><div class="pf-note">תוכן עריכה ועיצוב: דניאלה רוסו, פסיכולוגית חינוכית מומחית</div><div class="pf-page">14 / 22</div></div>
+</div>
+
+
+<!-- ══ נשימות לילדים ══ -->
+<div class="page" id="p-breath-tools">
+  <div class="header">🌬️ תרגילי נשימות <span class="phase">כלים מעשיים</span></div>
+  <div class="body">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px">
+      <div style="background:#EBF2FA;border-radius:14px;padding:14px;text-align:center;border-top:4px solid #2B5BA8;display:flex;flex-direction:column;align-items:center;gap:7px">
+        <div style="font-size:32px">🌸</div>
+        <div style="font-size:14px;font-weight:800;color:#1B3461">להריח פרח, לכבות נר</div>
+        <div style="font-size:13px;line-height:1.6;color:#1f2d3a;text-align:right">לשאוף לאט דרך האף כאילו מריחים פרח. לנשוף לאט דרך הפה כאילו מכבים נר. לחזור 5 פעמים.</div>
+      </div>
+      <div style="background:#EBF2FA;border-radius:14px;padding:14px;text-align:center;border-top:4px solid #2B5BA8;display:flex;flex-direction:column;align-items:center;gap:7px">
+        <div style="font-size:32px">🎈</div>
+        <div style="font-size:14px;font-weight:800;color:#1B3461">נשימת בלון</div>
+        <div style="font-size:13px;line-height:1.6;color:#1f2d3a;text-align:right">להניח ידיים על הבטן. לשאוף עמוק דרך האף – הבטן מתמלאת כמו בלון. לנשוף לאט דרך הפה ולהרגיש הבטן יורדת.</div>
+      </div>
+      <div style="background:#EBF2FA;border-radius:14px;padding:14px;text-align:center;border-top:4px solid #F0B429;display:flex;flex-direction:column;align-items:center;gap:7px">
+        <div style="font-size:32px">🔺</div>
+        <div style="font-size:14px;font-weight:800;color:#1B3461">נשימה מתקדמת</div>
+        <div style="font-size:13px;line-height:1.6;color:#1f2d3a;text-align:right">יד על בית החזה, יד על הבטן. לשאוף דרך האף. לנשוף בזמזום <strong>SSSS</strong>, לנשוף ב-<strong>המםםם</strong>.</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px">
+      <div style="background:#EBF2FA;border-radius:14px;padding:14px;text-align:center;border-top:4px solid #2B5BA8;display:flex;flex-direction:column;align-items:center;gap:7px">
+        <div style="font-size:32px">🐟</div>
+        <div style="font-size:14px;font-weight:800;color:#1B3461">תנועות דג</div>
+        <div style="font-size:13px;line-height:1.6;color:#1f2d3a;text-align:right">לפתוח ולסגור את הפה לסירוגין, כמו דג. לבצע כשיש מתח בלסת. לחזור עד שהלסת מרגישה רפויה.</div>
+      </div>
+      <div style="background:#EBF2FA;border-radius:14px;padding:14px;text-align:center;border-top:4px solid #2B5BA8;display:flex;flex-direction:column;align-items:center;gap:7px">
+        <div style="font-size:32px">🫧</div>
+        <div style="font-size:14px;font-weight:800;color:#1B3461">בועות סבון</div>
+        <div style="font-size:13px;line-height:1.6;color:#1f2d3a;text-align:right">להפריח בועות סבון – הנשיפה האיטית שנדרשת מסדירה אוטומטית את הנשימה ומרגיעה.</div>
+      </div>
+      <div style="background:#EBF2FA;border-radius:14px;padding:14px;text-align:center;border-top:4px solid #F0B429;display:flex;flex-direction:column;align-items:center;gap:7px">
+        <div style="font-size:32px">🔊</div>
+        <div style="font-size:14px;font-weight:800;color:#1B3461">הצליל VOOO</div>
+        <div style="font-size:13px;line-height:1.6;color:#1f2d3a;text-align:right">לשים יד על הגרון ולהשמיע VOOO. לחזור עד שהגרון נפתח ומרגיש פחות חנוק.</div>
+      </div>
+    </div>
+    <div class="card" style="font-size:14px">
+      <strong>פירוט נשימות (3) – מתקדם:</strong><br>
+      ◆ לשאוף לאט דרך האף, להרגיש הגוף מתמלא ואת היד שעל הבטן עולה<br>
+      ◆ לנשוף לאט דרך הפה ולהרגיש את היד יורדת עם הבטן<br>
+      ◆ לשאוף, להחזיק, לנשוף בספירת שלוש<br>
+      ◆ לשאוף, לנשוף בזמזום <strong>SSSS</strong> – להרגיש בבית החזה<br>
+      ◆ לשאוף, לנשוף ב-<strong>המםםם</strong> – להרגיש את ההמהום בגרון
+    </div>
+  </div>
+  <div class="pf"><div class="pf-note">תוכן עריכה ועיצוב: דניאלה רוסו, פסיכולוגית חינוכית מומחית</div><div class="pf-page">15 / 22</div></div>
+</div>
+
+
+<!-- ══ התערבות מיידית ילדים 1 + עזרה ראשונה 2 ══ -->
+<div class="page" id="p-kids-tools1">
+  <div class="header">🤸 כלים גופניים לקרקוע וויסות <span class="phase">כלים מעשיים</span></div>
+  <div class="body">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+      <div style="background:#EBF2FA;border-radius:14px;padding:14px;text-align:center;border-top:4px solid #2B5BA8;display:flex;flex-direction:column;align-items:center;gap:7px">
+        <div style="font-size:32px">🏃</div>
+        <div style="font-size:14px;font-weight:800;color:#1B3461">קפיצות</div>
+        <div style="font-size:13px;line-height:1.6;color:#1f2d3a;text-align:right">20 קפיצות, נשימה עמוקה וחזרה. רצוי תוך אחיזת ידיים בזוג.</div>
+      </div>
+      <div style="background:#EBF2FA;border-radius:14px;padding:14px;text-align:center;border-top:4px solid #2B5BA8;display:flex;flex-direction:column;align-items:center;gap:7px">
+        <div style="font-size:32px">🤝</div>
+        <div style="font-size:14px;font-weight:800;color:#1B3461">דחיפת ידיים</div>
+        <div style="font-size:13px;line-height:1.6;color:#1f2d3a;text-align:right">לעמוד אחד מול השני, כפות ידיים זו לנגד זו. לדחוף הכי חזק שניתן.</div>
+      </div>
+      <div style="background:#EBF2FA;border-radius:14px;padding:14px;text-align:center;border-top:4px solid #2B5BA8;display:flex;flex-direction:column;align-items:center;gap:7px">
+        <div style="font-size:32px">🔴</div>
+        <div style="font-size:14px;font-weight:800;color:#1B3461">כדור רך</div>
+        <div style="font-size:13px;line-height:1.6;color:#1f2d3a;text-align:right">למעוך חזק, לנער, להעביר מיד ליד בלי לדבר. להתמקד בתחושה ובצליל.</div>
+      </div>
+      <div style="background:#EBF2FA;border-radius:14px;padding:14px;text-align:center;border-top:4px solid #2B5BA8;display:flex;flex-direction:column;align-items:center;gap:7px">
+        <div style="font-size:32px">✊</div>
+        <div style="font-size:14px;font-weight:800;color:#1B3461">אגרוף כפות הידיים</div>
+        <div style="font-size:13px;line-height:1.6;color:#1f2d3a;text-align:right">לחיצה חזקה על האגודלים פותחת דרכי נשימה ומפחיתה מתח.</div>
+      </div>
+      <div style="background:#EBF2FA;border-radius:14px;padding:14px;text-align:center;border-top:4px solid #2B5BA8;display:flex;flex-direction:column;align-items:center;gap:7px">
+        <div style="font-size:32px">🦋</div>
+        <div style="font-size:14px;font-weight:800;color:#1B3461">חיבוק פרפר</div>
+        <div style="font-size:13px;line-height:1.6;color:#1f2d3a;text-align:right">25 תיפופים מהירים על הזרועות מצד לצד לסירוגין.</div>
+      </div>
+      <div style="background:#EBF2FA;border-radius:14px;padding:14px;text-align:center;border-top:4px solid #F0B429;display:flex;flex-direction:column;align-items:center;gap:7px">
+        <div style="font-size:32px">⚓</div>
+        <div style="font-size:14px;font-weight:800;color:#1B3461">קרקוע</div>
+        <div style="font-size:13px;line-height:1.6;color:#1f2d3a;text-align:right">לדחוף קיר / להיות כמו עץ. לדחוף משענת הכיסא עם הגב. לשים לב לרגליים על הקרקע.</div>
+      </div>
+      <div style="background:#EBF2FA;border-radius:14px;padding:14px;text-align:center;border-top:4px solid #F0B429;display:flex;flex-direction:column;align-items:center;gap:7px">
+        <div style="font-size:32px">🤏</div>
+        <div style="font-size:14px;font-weight:800;color:#1B3461">התנועה הכי קטנה</div>
+        <div style="font-size:13px;line-height:1.6;color:#1f2d3a;text-align:right">"מה התנועה הכי קטנה שהיית יכול לעשות?" למשל: להזיז בהונות.</div>
+      </div>
+      <div style="background:#EBF2FA;border-radius:14px;padding:14px;text-align:center;border-top:4px solid #F0B429;display:flex;flex-direction:column;align-items:center;gap:7px">
+        <div style="font-size:32px">💪</div>
+        <div style="font-size:14px;font-weight:800;color:#1B3461">הרפיה מהירה</div>
+        <div style="font-size:13px;line-height:1.6;color:#1f2d3a;text-align:right">למתוח ידיים מעלה ← להתכווץ לתנוחת עובר ← להרפות ולנשום.</div>
+      </div>
+      <div style="background:#EBF2FA;border-radius:14px;padding:14px;text-align:center;border-top:4px solid #F0B429;display:flex;flex-direction:column;align-items:center;gap:7px">
+        <div style="font-size:32px">🍭</div>
+        <div style="font-size:14px;font-weight:800;color:#1B3461">סוכריה על מקל</div>
+        <div style="font-size:13px;line-height:1.6;color:#1f2d3a;text-align:right">הסוכר מרגיע, המציצה מונעת היפר-ונטילציה.</div>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><div class="pf-note">תוכן עריכה ועיצוב: דניאלה רוסו, פסיכולוגית חינוכית מומחית</div><div class="pf-page">16 / 22</div></div>
+</div>
+
+
+<!-- ══ התערבות מיידית ילדים 2 ══ -->
+<div class="page" id="p-kids-tools2">
+  <div class="header">🎯 טכניקת הירגעות 5-4-3-2-1 <span class="phase">כלים מעשיים</span></div>
+  <div class="body">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="txt"><p>טכניקת הירגעות 5-4-3-2-1 היא כלי יעיל להרגעה וחיבור להווה, המשתמשת בחושים כדי להפחית חרדה. התרגיל מחזיר את הקשב מהמוח החרדתי לסביבה המיידית.</p></div>
+      <div class="card" style="padding:0">
+        <div class="sense-row"><div class="sense-num">5</div><div>דברים שאת/ה <strong>רואה</strong></div></div>
+        <div class="sense-row"><div class="sense-num">4</div><div>דברים שאת/ה יכול/ה <strong>להרגיש</strong></div></div>
+        <div class="sense-row"><div class="sense-num">3</div><div>דברים שאת/ה יכול/ה <strong>לשמוע</strong></div></div>
+        <div class="sense-row"><div class="sense-num">2</div><div>דברים שאת/ה יכול/ה <strong>להריח</strong></div></div>
+        <div class="sense-row"><div class="sense-num">1</div><div>דבר שאת/ה יכול/ה <strong>לטעום</strong></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><div class="pf-note">תוכן עריכה ועיצוב: דניאלה רוסו, פסיכולוגית חינוכית מומחית</div><div class="pf-page">17 / 22</div></div>
+</div>
+
+
+<!-- ══ הרפיית ג'ייקובסון ══ -->
+<div class="page" id="p-jacobson-tools">
+  <div class="header">🧘 הרפיית שרירים הדרגתית (PMR) – שיטת ג׳ייקובסון <span class="phase">כלים מעשיים</span></div>
+  <div class="body">
+    <div class="txt"><p>הרפיית שרירים הדרגתית (Progressive Muscle Relaxation) פותחה בשנת 1929 על ידי הפיזיולוג אדמונד ג׳ייקובסון. <strong>העיקרון המרכזי:</strong> מיתוח מכוון של קבוצת שרירים ← ואחריו הרפיה מלאה. הגוף אינו יכול להיות במתח ורגוע בו-זמנית — לאחר מיתוח, ההרפיה עמוקה יותר. מוכח מחקרית כיעיל לחרדה, לחץ ונדודי שינה.</p></div>
+    <div style="display:flex;flex-direction:column;gap:9px">
+      <div class="bubble" style="font-size:13.5px">לכל תרגיל: מיתוח חזק 5-7 שניות ← הרפיה מלאה 20-30 שניות ← שים לב לתחושת ההרפיה</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
+        <div class="card" style="padding:10px 13px;font-size:14px">🤜 <strong>כדור דמיוני</strong> – להעמיד פנים שמחזיקים כדור בין הידיים. ללחוץ חזק חזק. להרגיש את השרירים מתכווצים. לשחרר לגמרי.</div>
+        <div class="card" style="padding:10px 13px;font-size:14px">🙆 <strong>מתיחת ידיים</strong> – למתוח ידיים למעלה גבוה מעל הראש, לנסות לגעת בשמש, להתמתח עוד קצת. לשחרר ולתת לידיים לצנוח לצדדים.</div>
+        <div class="card" style="padding:10px 13px;font-size:14px">🦵 <strong>בעיטת כדור</strong> – למתוח את הרגל קדימה, לבעוט בכדור דמיוני חזק ולהרפות. לחזור. לעשות גם עם הרגל השנייה.</div>
+        <div class="card" style="padding:10px 13px;font-size:14px">🐌 <strong>חילזון בקונכייה</strong> – להכניס הסנטר, לקמר הצוואר, לקרב הכתפיים, להחזיק חזק. לשחרר ולשים לב לתחושת הכתפיים יורדות.</div>
+        <div class="card" style="padding:10px 13px;grid-column:1/-1;font-size:14px">🍓 <strong>שדה תותים</strong> – ללכת יחף ולמעוך את התותים חזק עם כפות ואצבעות הרגליים. לאצבעות לנוח. לשים לב כמה נעימה התחושה לאחר ההרפיה.</div>
+      </div>
+      <div style="background:#EBF2FA;border-right:4px solid #2B5BA8;border-radius:10px;padding:12px 14px">
+        <div style="font-size:13px;font-weight:800;color:#1B3461;margin-bottom:6px">קרקוע להתחלה ← חשוב לדבר בטון רגוע ואיטי</div>
+        <div style="font-size:13.5px;line-height:1.7;color:#1f2d3a">
+          ◆ לשבת בנוחות על הכיסא, לשים לב לנשימות<br>
+          ◆ להרגיש את הגוף: הרגליים על הקרקע, הישבן על הכיסא, הגב על משענת הכיסא<br>
+          ◆ להסתכל מסביב ולחפש 3 דברים בצבע לבן. למקד מבט, לסרוק ולהתעכב<br>
+          ◆ לקחת נשימה עמוקה — רק אחרי כן מתחילים בתרגילים
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><div class="pf-note">תוכן עריכה ועיצוב: דניאלה רוסו, פסיכולוגית חינוכית מומחית</div><div class="pf-page">18 / 22</div></div>
+</div>
+
+
+<!-- ══ 5 שלבים לניהול הרגשות ══ -->
+<div class="page" id="p-5steps-tools">
+  <div class="header">⚙️ 5 שלבים לניהול הרגשות בזמן חירום <span class="phase">כלים מעשיים</span></div>
+  <div class="body">
+    <div class="txt"><p>מתוך סולם 1–10 דרגו את מידת המתח שאתם חשים כעת. <strong>מעל דרגה 6 – יש לבצע את השלבים הבאים. אם מתחת ל-6 – עברו ישר לשלבים 4 ו-5.</strong></p></div>
+    <div class="steps">
+      <div class="step"><div class="sn">שלב 1</div><p>תתישבו במקום בטוח. תניחו את כפות הידיים על הכתפיים בהצלבה. תופפו בעדינות על הכתפיים, פעם ימין ופעם שמאל, בקצב איטי. יש לשלב נשימות איטיות תוך כדי התיפוף. להמשיך כחצי דקה עד דקה.</p></div>
+      <div class="step"><div class="sn">שלב 2</div><p>שימו לב לחיבור שבין כפות הרגליים לקרקע. הניחו את כפות הרגליים חזק על הקרקע. שימו לב לחיבור שבין כפות הרגליים לקרקע. הביטו סביב וספרו עשרה חפצים שונים בעלי אותו צבע, חומר או צורה.</p></div>
+      <div class="step"><div class="sn">שלב 3</div><p>אם עדיין יש צורך בהרגעה – הניחו יד אחת על הלב ויד שנייה על הבטן. שימו לב לנשימה.</p></div>
+      <div class="step"><div class="sn">שלב 4</div><p>שימו לב מה קורה בגוף. תנו לזה זמן – השחרור יגיע: נשימה עמוקה, פיהוק, גיהוק, רעד נעים, גל חום, צחוק או בכי.</p></div>
+      <div class="step" style="grid-column:1/-1"><div class="sn">שלב 5</div><p>כדי לחזק את הרוגע שהגעתם אליו – חשבו על כל דבר שמחזק ומרגיע: בני זוג, חברים, פעילות אהובה, מקום, תמונה נעימה.</p></div>
+    </div>
+    <div class="important"><div class="imp-t">⚠️ חשוב</div>קודם כל השתמשו בכלים הללו עבור <strong>עצמכם</strong> לפני שאתם ניגשים לתת תמיכה לאחרים. כך תתגבר שרשרת החוסן ותמנע תגובת שרשרת מדבקת של פחד ולחץ.</div>
+  </div>
+  <div class="pf"><div class="pf-note">תוכן עריכה ועיצוב: דניאלה רוסו, פסיכולוגית חינוכית מומחית</div><div class="pf-page">19 / 22</div></div>
+</div>
+
+
+<!-- ══ דימיון מודרך ומנטליזציה ══ -->
+<div class="page" id="p-anxiety-tools">
+  <div class="header">🏡 דימיון מודרך ומנטליזציה <span class="phase">כלים מעשיים</span></div>
+  <div class="body">
+    <div style="display:flex;flex-direction:column;gap:9px">
+      <div class="txt"><p>דימיון מודרך ומנטליזציה הם טכניקות להרגעה עמוקה המשתמשות בדמיון ובחיבור לעולם הפנימי. הן מתאימות לאחר שהילד מעט רגוע, ומסייעות לעיבוד הרגשי ולחיזוק תחושת הביטחון.</p></div>
+
+      <div style="font-size:13px;font-weight:700;color:#2B5BA8">מקום בטוח</div>
+      <div class="card" style="font-size:14px">
+        לבקש לדמיין מקום בטוח. לשאול לאט ובטון רגוע:<br>
+        ◆ איזה צבעים מאפיינים את המקום?<br>
+        ◆ מה הריחות שאפשר להריח?<br>
+        ◆ מה אפשר לשמוע שם?<br>
+        ◆ האם הוא לבד או מי שם איתו?<br>
+        ◆ איך הגוף מרגיש במקום הזה? חם? קל? שקט?<br>
+        ◆ לדמיין שנושמים את אוויר המקום הזה לאט-לאט<br>
+        ◆ לדמיין שאפשר להישאר שם כמה שרוצים, ושהמקום בטוח לחלוטין<br>
+        ◆ אפשר לתת לצייר את המקום הבטוח לאחר התרגיל
+      </div>
+
+      <div style="font-size:13px;font-weight:700;color:#2B5BA8">דמות מגינה</div>
+      <div class="card" style="font-size:14px">
+        לבקש לדמיין דמות שמגינה ותומכת – אדם אמיתי, דמות דמיונית או גיבור אהוב.<br>
+        ◆ מי הדמות? איך היא נראית?<br>
+        ◆ מה היא אומרת לי עכשיו?<br>
+        ◆ איך אני מרגיש כשהיא לידי?<br>
+        ◆ לדמיין שהדמות שמה יד על הכתף ואומרת: "אני כאן, אתה בטוח"
+      </div>
+
+      <div style="font-size:13px;font-weight:700;color:#2B5BA8">מנטליזציה – לתת שם לרגש</div>
+      <div class="card" style="font-size:14px">
+        לסייע לילד לזהות ולהמשיג את מה שהוא חווה:<br>
+        ◆ "אם לרגש שאתה מרגיש היה צבע – איזה צבע הוא?"<br>
+        ◆ "אם לרגש הזה היה גודל – כמה גדול הוא על סולם 1-10?"<br>
+        ◆ "איפה בגוף אתה מרגיש אותו?"<br>
+        ◆ "אם לרגש היה שם – איך היית קורא לו?"<br>
+        ◆ לאחר זיהוי: "עכשיו בוא ננשום לאט עד שהרגש ירד ב-2 נקודות"
+      </div>
+    </div>
+  </div>
+  <div class="pf"><div class="pf-note">תוכן עריכה ועיצוב: דניאלה רוסו, פסיכולוגית חינוכית מומחית</div><div class="pf-page">20 / 22</div></div>
+</div>
+
+
+<!-- ══ סימנים אופייניים ══ -->
+<div class="page" id="p-signs-tools">
+  <div class="header">⚠️ סימנים אופייניים לתגובת לחץ <span class="phase">אבחון</span></div>
+  <div class="body" style="gap:8px">
+    <div style="font-size:13px;color:#2d3e4a">לפעמים הסימנים יופיעו מיד לאחר האירוע ולפעמים לאחר שעות או ימים</div>
+    <table class="tbl">
+      <tr><th style="text-align:right">תגובות התנהגותיות</th><th style="text-align:right">תגובות רגשיות</th><th style="text-align:right">תגובות קוגניטיביות</th><th style="text-align:right">תגובות פיזיולוגיות</th></tr>
+      <tr><td>תנועות פתאומיות</td><td>חרדה</td><td>להאשים מישהו</td><td>תשישות</td></tr>
+      <tr><td>שינויים קיצוניים בפעילות</td><td>אשמה</td><td>בלבול</td><td>בחילה</td></tr>
+      <tr><td>שינויים בדפוסי ביטוי מילולי</td><td>חשש</td><td>קשב מועט</td><td>רעד שרירים / עוויתות</td></tr>
+      <tr><td>התכנסות</td><td>דאגה</td><td>קשיי ריכוז</td><td>כאב בחזה</td></tr>
+      <tr><td>התנתקות</td><td>התקף פאניקה</td><td>בעיות בזיכרון</td><td>קושי בנשימה</td></tr>
+      <tr><td>חוסר מנוחה</td><td>שוק רגשי</td><td>קושי לזהות אנשים / חפצים</td><td>לחץ דם מוגבר</td></tr>
+      <tr><td>התפרצויות רגשיות</td><td>יגון / צער עמוק</td><td>מודעות מוגברת / מופחתת</td><td>דופק מואץ</td></tr>
+      <tr><td>שינויים בדרכי תקשורת</td><td>פחד</td><td>קשיים בפתרון בעיות</td><td>צימאון / יובש בפה</td></tr>
+      <tr><td>שתיית אלכוהול מוגברת</td><td>חוסר ודאות</td><td>קבלת החלטות גרועה</td><td>כבדות ראש</td></tr>
+      <tr><td>חוסר יכולת לנוח / לישון</td><td>תחושת אובדן שליטה</td><td>קושי בחשיבה מופשטת</td><td>הקאות</td></tr>
+      <tr><td>חריקת שיניים</td><td>דיכאון</td><td>אובדן תחושת הזמן והמקום</td><td>חולשה כללית</td></tr>
+      <tr><td>חוסר תאבון / תאבון מוגבר</td><td>הצפה</td><td>קשיים בעיבוד מידע</td><td>סחרחורת</td></tr>
+      <tr><td>התנהגות אנטי חברתית</td><td>כעס מוגבר / זעם</td><td>סיוטי לילה</td><td>צמרמורות</td></tr>
+      <tr><td>עצבנות רבה</td><td>סערת רגשות</td><td>דימויים חודרניים</td><td>מעי רגיז / עיכול</td></tr>
+      <tr><td>דריכות מוגברת</td><td>בכי</td><td>ועוד...</td><td>התעלפויות</td></tr>
+      <tr><td>תגובת בהלה ועוד...</td><td>ועוד...</td><td></td><td>ועוד...</td></tr>
+    </table>
+  </div>
+  <div class="pf"><div class="pf-note">תוכן עריכה ועיצוב: דניאלה רוסו, פסיכולוגית חינוכית מומחית</div><div class="pf-page">21 / 22</div></div>
+</div>
+
+
+<!-- ══ טלפונים לשעת חירום ══ -->
+<div class="page" id="p-phones-tools">
+  <div class="header">☎️ טלפונים לשעת חירום <span class="phase">מידע</span></div>
+  <div class="body" style="padding:16px 20px 14px">
+  <div class="em-wrap">
+    <div class="em-hero">
+      <div>
+        <div class="em-hero-title">רשימת טלפונים חיוניים<br>לשעת חירום</div>
+        <div class="em-hero-sub">שמרו והפיצו — מידע שעשוי לסייע ברגעי לחץ, מצוקה או חירום.</div>
+      </div>
+      <div class="em-badge">☎</div>
+    </div>
+
+    <div class="em-section">
+      <div class="em-section-title">🚨 מוקדי חירום כלליים</div>
+      <div class="em-emergency-grid">
+        <div class="em-pill hot"><div class="num">100</div><div class="lbl">משטרה</div></div>
+        <div class="em-pill alert"><div class="num">101</div><div class="lbl">מגן דוד אדום</div></div>
+        <div class="em-pill alert2"><div class="num">102</div><div class="lbl">מכבי אש</div></div>
+        <div class="em-pill"><div class="num">103</div><div class="lbl">חברת חשמל</div></div>
+        <div class="em-pill"><div class="num">106</div><div class="lbl">מוקד עירוני</div></div>
+        <div class="em-pill"><div class="num">199</div><div class="lbl">מוקד בזק</div></div>
+        <div class="em-pill wide"><div class="num">1207 או 1255111</div><div class="lbl">פיקוד העורף</div></div>
+      </div>
+    </div>
+
+    <div class="em-cols">
+      <div class="em-section">
+        <div class="em-section-title">⚕️ שירותים רפואיים פרטיים</div>
+        <div class="em-list">
+          <div class="em-row"><div class="name">שח&quot;ל — ניידת טיפול נמרץ</div><div class="nums">03-5625555</div></div>
+          <div class="em-row"><div class="name">נט&quot;ל — רפואה דחופה</div><div class="nums">1-800-800666</div></div>
+          <div class="em-row"><div class="name">מתן — רופאים עד הבית</div><div class="nums">1-800-252526</div></div>
+          <div class="em-row soft-red"><div class="name">מרום בזל — עזרה ראשונה</div><div class="nums">03-5462330</div></div>
+          <div class="em-row soft-purple"><div class="name">פסגות — שירותי חירום פסיכיאטריים</div><div class="nums">03-5741858</div></div>
+        </div>
+      </div>
+
+      <div class="em-section">
+        <div class="em-section-title">🏥 מוקדי חירום בקופות החולים</div>
+        <div class="em-kupa-grid">
+          <div class="em-kupa"><div class="k-name">מאוחדת</div><div class="k-num">*3833</div></div>
+          <div class="em-kupa"><div class="k-name">כללית</div><div class="k-num">2700*</div></div>
+          <div class="em-kupa"><div class="k-name">לאומית</div><div class="k-num">1700-507505</div></div>
+          <div class="em-kupa"><div class="k-name">מכבי</div><div class="k-num">3555*</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="em-section em-orgs">
+      <div class="em-section-title">🎗️ ארגוני סיוע רפואי</div>
+      <div class="em-list">
+        <div class="em-row"><div class="name">יד שרה</div><div class="nums">04-8381704 / 02-6444444 / 03-6817222</div></div>
+        <div class="em-row"><div class="name">עזר מציון</div><div class="nums">03-504830</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <div class="pf"><div class="pf-note">תוכן עריכה ועיצוב: דניאלה רוסו, פסיכולוגית חינוכית מומחית</div><div class="pf-page">22 / 22</div></div>
+</div>
+
+<button class="print-btn" onclick="window.print()">
+  <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+  הדפס חוברת
+</button>
+
+</body>
+</html>
